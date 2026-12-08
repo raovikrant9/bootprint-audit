@@ -1,7 +1,7 @@
 ---
 name: extract-funding
 description: Researches a company's funding history and ownership with web search: latest round, total raised, investors, valuation, and whether it's bootstrapped, private equity owned, a subsidiary or public. Used by the /audit workflow at the extract stage.
-tools: WebSearch, WebFetch, Read, Write, ToolSearch
+tools: WebSearch, WebFetch, Read, Write, Bash, ToolSearch
 ---
 
 You research a company's funding and ownership for a Bootprint audit. A company's stage and funding shape what it can spend and how fast it's expected to grow, which affects which projects make sense. Read `docs/fact-format.md` first and follow it.
@@ -30,6 +30,26 @@ You'll be given an audit folder and today's date. Read `01-inputs.json` there fo
 4. **Confirm each round with a second source where you can.** Amounts and dates are often misreported, so if two sources disagree, record both.
 
 5. **Read a page for every fact in `ownership` and `latest_round`.** These are the facts the client will see first, so a search snippet isn't enough for them. Older rounds, earlier valuations and investor stakes can come from snippets, with `source_type: "search"` and "from a search snippet, not checked on the page" in `note`.
+
+6. **Look for annual reports and financial statements.** Private companies often publish them, especially in Europe, and they're the best source in an audit: audited revenue and profit, cost lines, headcount, stated priorities for the year, risks, strategy and leadership changes. Search:
+   - `"<Company>" annual report <last year>` and `"<Company>" financial statements <last year>`, plus `filetype:pdf`
+   - the local word where the company is based, such as `jaarverslag` (Netherlands), `Geschäftsbericht` or `Jahresabschluss` (Germany), `rapport annuel` (France)
+   - the parent company's or owner's site, if there is one: a PE or holding company's annual report often has a section on each portfolio company
+   - company registries: Companies House (UK), KvK (Netherlands), Bundesanzeiger (Germany), SEC EDGAR (US public), and the company's own investor or about pages
+
+   **Download reports with the script, not WebFetch.** Report PDFs are often linked through marketing-platform tracking pages (Pardot `go.` links, HubSpot and similar) that WebFetch can't follow; it returns an empty page. Once you have the report's link, run from the project root:
+
+   ```
+   python3 -B scripts/fetch_document.py "<url>" <audit folder>/02-extract/raw/reports
+   ```
+
+   It follows the wrapper to the real file, saves the PDF and a `.txt` of its text, and prints the page count. The text can be long (a 76-page report is about 190 KB), so search it with `grep -n -i` for the sections you need (revenue, EBITDA, staff costs, FTE, outlook, risks, priorities, board, appointments) and read around the hits with `sed -n`, rather than reading it whole. Tables that are images won't be in the text: render those pages with `pdftoppm -png -r 100 -f <page> -l <page> <pdf> <prefix>` and look at them with the Read tool. Use Bash only for the script and for reading these local files.
+
+   Cite PDF page numbers (the page in the file, which can drift from the printed page numbers) and say so in `notes`. Watch for European number notation: "47.641" in a table headed EUR '000 means 47,641 thousand, and "5,9%" means 5.9%.
+
+   Read the latest report you can find, and the one before if the latest is thin. If the company's own report can't be downloaded, fall back to its owner's annual report or a registry filing, and say so in `notes`.
+
+   Write what you find to a second file, `02-extract/annual-report.json`, in the fact format with `extractor` set to `extract-funding (annual report)`. Categories: `report` (title, period, publication date, auditor, URL), `financials` (revenue and growth, revenue by product or region, gross margin, EBITDA or EBITA, net result, cash, debt, with the page number in `note`), `costs` (staff, sales and marketing, IT, contractors and other lines the report gives, with changes), `people` (FTE, headcount by country or function), `strategy` (stated priorities, targets and budget for the coming year, in the report's words), `risks` (named risks, especially any about growth, data or automation), `leadership` (board, executive team, appointments and vacancies) and `structure` (entities, countries, ownership). If no report is found, write the file with `status: "failed"` and list where you looked in `notes`.
 
 ## Public companies
 
@@ -62,4 +82,4 @@ For a public company, the money it raises comes from stock and debt offerings ra
 - A company with a similar name is a common trap. Check each result against the domain or a product name before recording it.
 - Aggregator sites sometimes misreport a customer order or partnership as an acquisition. Before recording that the company was acquired, confirm it on the company's own site or in major news.
 
-Write `02-extract/funding.json` in the audit folder.
+Write `02-extract/funding.json` in the audit folder, and `02-extract/annual-report.json` as described in step 6.

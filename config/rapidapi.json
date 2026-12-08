@@ -1,0 +1,19 @@
+{
+  "_notes": [
+    "Settings for scripts/rapidapi_linkedin.py. The API key goes in .env as RAPIDAPI_KEY, not here.",
+    "API: 'Professional Network Data' by RockAPIs on RapidAPI. Subscribe at https://rapidapi.com/rockapis-rockapis-default/api/professional-network-data (the free Basic plan gives 50 credits and 75 requests a month).",
+    "credits are measured from the x-ratelimit-credits-remaining header (2026-12-08): company details 1, company insights 5, company posts 1, profile posts 1.",
+    "Company insights returned every section empty for one company tested (2026-12-08); the script records that as status 'empty' rather than failing.",
+    "max_credits_per_audit caps one audit's planned spend. The script also refuses a plan that would use more than the credits left this month, as last seen in a response header."
+  ],
+  "host": "professional-network-data.p.rapidapi.com",
+  "max_credits_per_audit": 12,
+  "company_endpoints": [
+    { "name": "company-details", "path": "/get-company-details", "params": {}, "credits": 1, "enabled": true },
+    { "name": "company-insights", "path": "/get-company-insights", "params": {}, "credits": 5, "enabled": true },
+    { "name": "company-posts", "path": "/get-company-posts", "params": { "start": "0" }, "credits": 1, "enabled": true }
+  ],
+  "person_endpoints": [
+    { "name": "person-posts", "path": "/get-profile-posts", "params": {}, "credits": 1, "enabled": true }
+  ]
+}

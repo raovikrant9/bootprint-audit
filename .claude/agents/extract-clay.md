@@ -26,7 +26,15 @@ Clay credits cost real money. All Clay calls go through `scripts/clay_company.py
 
    Pass `''` for the LinkedIn URL if the inputs don't have one. It prints a plan, then one line per routine, people group and growth period.
 
-2. **Read the raw files** in `02-extract/raw/clay/`:
+2. **Map the whole company** with the org script, also from the project root:
+
+   ```
+   python3 -B scripts/clay_org.py <audit folder>
+   ```
+
+   It runs one free people search per seniority level (daily search quota, no credits) and writes `02-extract/org-people.json` itself, in the fact format, one fact per current employee. You don't need to rewrite it; just report the counts it printed and any failed searches.
+
+3. **Read the raw files** in `02-extract/raw/clay/`:
    - `routine-enrich-company.json`: firmographics, plus Clay's derived classifications (business type, stage, revenue streams, primary offerings)
    - `routine-company-job-openings.json`: open roles
    - `routine-website-technology-stack.json`: technologies detected on the website (BuiltWith)

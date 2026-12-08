@@ -10,7 +10,7 @@ This repo supports the team offering (https://joinbootprint.com/teams): custom e
 
 ## What this workflow does
 
-- **Input:** company name, domain and LinkedIn URL, the names and LinkedIn URLs of the people on the project, and notes or a transcript from any first call the Bootprint team has had with them (optional, saved as `01-call-notes.md`; what the client said outranks public research).
+- **Input:** company name, domain and LinkedIn URL, the names and LinkedIn URLs of the people on the project (plus anyone known to be involved but not yet named), and notes or a transcript from any first call the Bootprint team has had with them (optional, saved as `01-call-notes.md`; what the client said outranks public research).
 - **Research:** collect the audit parameters from the company's website, LinkedIn and the web, including the people we'll be talking to.
 - **Output:** two documents, one client-facing and one internal (see "The two documents" below). The client-facing audit document is shared before the first call, and the client comments on it with corrections, suggestions and additional information.
 
@@ -36,9 +36,9 @@ From a past audit agenda; confirm before building scoring or recommendation logi
 ## Status
 
 All five stages are built and have run end to end on real companies:
-- `/audit`: intake (including optional first-call notes), extract, process, projects (manual choice), output
-- Extractors: website, Clay (company data and GTM team, via `scripts/clay_company.py` and the `clay` CLI), web search, funding (web search), traffic and SEO (DataForSEO), people (Clay Enrich Person and LinkedIn posts via `scripts/clay_people.py`, plus web search). Company LinkedIn posts aren't collected (Clay can't; RapidAPI could)
-- Processors: company profile, GTM motion, recent activity, stakeholders
+- `/audit`: a short explanation and a setup check (`scripts/check_setup.py`, guided setup for anything missing), then intake (including optional first-call notes, unnamed people, a free LinkedIn URL check via `scripts/check_people.py`, and a flag for generic brand names), extract, process, projects (manual choice), output
+- Extractors: website, Clay (company data and GTM team via `scripts/clay_company.py`; the whole company's employees via `scripts/clay_org.py`, free search), LinkedIn (company page, insights and posts via `scripts/rapidapi_linkedin.py`, RapidAPI Professional Network Data), web search, funding (web search, including annual reports and financial statements, downloaded with `scripts/fetch_document.py`, which follows marketing-platform wrappers WebFetch can't), traffic and SEO (DataForSEO), people (Clay Enrich Person via `scripts/clay_people.py`, posts via RapidAPI, plus web search with a career-history fallback)
+- Processors: company profile, GTM motion, recent activity, stakeholders, org map (functions, leaders, likely reporting structure, candidates for unnamed people; internal only)
 - Projects: `propose-projects` lists every credible option as a combined synopsis; Vikrant chooses by hand, and only chosen projects get a detailed build plan (detail mode)
 - Output: `write-documents` writes the client doc and internal brief
 
@@ -61,7 +61,7 @@ Update the Status section as things get done.
 .claude/skills/audit/     the /audit walkthrough (lead agent)
 .claude/agents/           one file per agent: extract-*, process-*, propose-projects, write-documents
 templates/                document formats (client-doc.md, internal-doc.md)
-scripts/                  Clay CLI wrappers with credit guardrails, and DataForSEO
+scripts/                  setup and people checks; Clay, RapidAPI and DataForSEO wrappers with credit guardrails
 config/                   settings for those scripts; API keys stay in .env
 docs/audit-parameters.md  what the audit covers
 docs/fact-format.md       shared rules and output shape for extractors
@@ -75,7 +75,8 @@ The stages are intake, extract, process, projects and output, with a pause for t
 - **Agents communicate through files** in `audits/<company>/`, so any stage can be rerun or resumed.
 - **The user's corrections win.** They're saved to `corrections.md` and override extracted facts.
 - **Use the quickest working route to data.** Connectors the user already has are fine for now; scripts and per-person API keys can wait for the team rollout.
-- **All Clay calls go through `scripts/clay_company.py` or `scripts/clay_people.py`.** It enforces the credit budget in `config/clay.json`: it never re-runs a cached routine, refuses plans over the cap or at 10% or more of the balance, and logs spend. Don't call the `clay` CLI directly for audit data. The CLI needs a one-time `clay login`.
+- **All RapidAPI calls go through `scripts/rapidapi_linkedin.py`,** which caches every call, caps spend per audit (`config/rapidapi.json`) and against the credits left this month. The free plan is 50 credits a month and an audit uses about 8.
+- **All Clay calls go through `scripts/clay_company.py`, `scripts/clay_people.py`, `scripts/clay_org.py` or `scripts/check_people.py`.** It enforces the credit budget in `config/clay.json`: it never re-runs a cached routine, refuses plans over the cap or at 10% or more of the balance, and logs spend. Don't call the `clay` CLI directly for audit data. The CLI needs a one-time `clay login`.
 
 ## Conventions
 

@@ -33,16 +33,20 @@ For each project:
 
 **Team view:** {{who decides, who builds, and who's missing from the project team}}
 
-## 4. For the first call
+## 4. How the company is organised
+
+{{From 03-process/org-map.json. Coverage in one line (people found vs LinkedIn and audited headcount). A compact indented tree of the likely reporting structure down to team leads, marked inferred. A table of functions: function, headcount, leaders, main locations, hires in the last 12 months. Then the GTM shape, where the project team sits, candidates for any unnamed people (marked unconfirmed), and 3–6 observations that matter for choosing a project.}}
+
+## 5. For the first call
 
 - **Openers:** {{conversation hooks from recent activity and people's posts}}
 - **Conflicts to resolve:** {{where sources disagreed}}
 - **Assumptions to test:** {{the inferences that would most change the project ranking}}
 
-## 5. Gaps and data quality
+## 6. Gaps and data quality
 
 {{What we couldn't find, what rests on search snippets, and known weaknesses in the data, such as partial job lists or a cut-off tech stack}}
 
-## 6. Sources
+## 7. Sources
 
 The full research is in `audits/{{slug}}/`: extract files in `02-extract/`, findings in `03-process/`, projects in `04-projects/`.

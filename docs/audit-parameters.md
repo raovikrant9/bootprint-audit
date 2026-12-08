@@ -12,6 +12,7 @@ Abbreviations: TG = target group, JTBD = jobs to be done, R&R = roles and respon
 - Company domain
 - Company LinkedIn URL
 - Names and LinkedIn profile URLs of the people who are part of the project
+- Anyone known to be on the project but not yet named (such as "her manager"), so the org map can suggest who it might be
 
 ### Internal research
 
@@ -26,10 +27,16 @@ Abbreviations: TG = target group, JTBD = jobs to be done, R&R = roles and respon
 **LinkedIn**
 
 - Company post analysis
+- Company insights: headcount over time and by function, senior hires, job openings (LinkedIn Premium data, via RapidAPI; often empty)
 - Open roles
 - Growth
 - Current employee structure: number of marketing and sales people and their job titles, used to infer the motion they're probably running
+- Org map: every current employee found, grouped into functions and teams, with leaders, locations, recent hiring and a likely reporting structure (inferred; added 2026-12-08 at Vikrant's request). Internal only.
 - Key stakeholders' LinkedIn posts
+
+**Annual reports and financial statements** (added 2026-12-08)
+
+- Audited revenue, profit and cost lines, headcount, stated priorities and targets, named risks, leadership changes, from the company's own report, its owner's report or a company registry
 
 **Web (internet search)**
 

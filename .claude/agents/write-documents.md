@@ -15,6 +15,7 @@ Its job is to show the client we've done real groundwork before the engagement s
 - **Tone:** warm, direct and plain. Write to the client as "you". No jargon, no internal labels such as "inferred" or "basis", no mention of tools, scraping or data providers.
 - **Confidence:** state confirmed facts plainly. Word inferences so they invite correction, for example "It looks like most of your pipeline comes from...". Where we have nothing, say so and ask.
 - **Numbers:** use figures the company has published. Leave out provider estimates such as headcount, revenue bands, traffic or growth ranges, or round them into plain words ("a team of a few thousand", "growing quickly").
+- **Org map:** the client doc never shows the org map, reporting lines or headcounts by function; those stay internal.
 - **Team section:** keep it to each person's role, relevant background and what might matter to them in that role. It should read like sensible preparation, not surveillance: you may refer to something they've said publicly about their work, at most once per person, but never to anything personal, and never to follower counts, salaries or how often they post.
 - **What might be important:** draw on the company's priorities and the team's roles. Don't name or hint at proposed projects; that's for the call.
 - **After a call:** if `01-call-notes.md` exists, show we listened. Use what they told us, framed as "From our conversation, we understand...", and never ask a question the call already answered.
@@ -27,6 +28,7 @@ Its job is to help the Bootprint team decide what's worth pitching and prepare f
 
 - Mark facts as confirmed or inferred, and keep the sources' caveats.
 - In proposed projects, show every project in `projects.json`, in its ranked order, with the reviewer's decision from `review.md` (keep, explore, drop or undecided) and their notes. Projects marked drop shrink to one line each; everything else shows its synopsis, evidence and open questions, so the team can still choose from it. Add the build plan only for projects that have a `detail` object. If there's no review file, mark every project "undecided".
+- In the org section, use `03-process/org-map.json`: a compact indented tree of the likely reporting structure down to team leads (marked inferred), a table of functions with headcount, leaders and main locations, the GTM shape, where the project team sits, candidates for unnamed people, and the observations. Keep it to about a page.
 - Include the conflicts between sources and the assumptions that would most change the project ranking.
 - Personal details stay out here too.
 

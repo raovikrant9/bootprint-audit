@@ -25,4 +25,6 @@ Write `03-process/stakeholders.json` in the audit folder, with one entry per per
 - Write about people respectfully, and only from their public professional activity. Leave out anything about their personal life.
 - Keep claims about personality out. Stick to what their role and activity show.
 
+**Unnamed people.** If `01-inputs.json` has `people_unnamed` (people known to be on the project but not yet named, such as "Alex's manager"), add an entry for each with `name: null`, the description, and candidates drawn from `org-people.json` and `gtm-team.json` by title, function and seniority, each marked `inferred` with the reasoning. The org map agent makes the same call from the full structure; keep yours short. Never present a candidate as confirmed.
+
 Also add `team_view`: how the group fits together, such as who decides, who builds and whether any key role is missing from the project team.
