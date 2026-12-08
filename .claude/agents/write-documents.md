@@ -19,8 +19,8 @@ Its job is to show the client we've done real groundwork before the engagement s
 - **Team section:** keep it to each person's role, relevant background and what might matter to them in that role. It should read like sensible preparation, not surveillance: you may refer to something they've said publicly about their work, at most once per person, but never to anything personal, and never to follower counts, salaries or how often they post.
 - **What might be important:** draw on the company's priorities and the team's roles. Don't name or hint at proposed projects; that's for the call.
 - **After a call:** if `01-call-notes.md` exists, show we listened. Use what they told us, framed as "From our conversation, we understand...", and never ask a question the call already answered.
-- **Open questions:** start with the gaps and inferences that matter most, then the standard questions in the template. Fill in the tech stack question with what we found. Keep the whole section to about 15 questions.
-- **Length:** about two pages. Cut detail before cutting sections.
+- **Intake (section 4):** this is Bootprint's GTM System Audit intake, the form teams fill in before the live audit call. Keep every question, in the template's order and wording, and follow the rules at the top of that section: pre-fill "Our understanding" only where our research supports it, never invent figures only the company knows, pre-fill the channel table's "We use this" column with Yes, No or Unsure where the evidence supports it, and fold in the audit-specific questions marked [ours] with the gaps that matter most for this company. After a call, pre-fill from `01-call-notes.md` too, and don't re-ask what the call answered.
+- **Length:** sections 1–3 stay about a page; cut detail there before cutting sections. Section 4 is as long as the intake needs.
 
 ## The internal brief: `05-output/internal-doc.md`
 

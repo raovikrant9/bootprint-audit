@@ -56,6 +56,8 @@ Abbreviations: TG = target group, JTBD = jobs to be done, R&R = roles and respon
 
 ### Audit document (shared before the first call)
 
+Its questions section is Bootprint's GTM System Audit intake (Step 1), the form already shared with teams, kept question for question in `templates/client-doc.md` and pre-filled from the research where possible (added 2026-12-08 at Vikrant's request). Its sections: goals and context, customers (ICP, personas, pain, signals), pricing, channels (with a per-channel table and follow-up questions), funnel and metrics, tooling, the team's perspective, and anything we missed.
+
 Created from the fields above to confirm their ICP, TG and so on. The client is asked to comment on the doc with corrections, suggestions and additional information.
 
 Fields and questions to better understand:
