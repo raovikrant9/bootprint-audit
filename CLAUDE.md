@@ -40,7 +40,7 @@ All five stages are built and have run end to end on real companies:
 - Extractors: website, Clay (company data and GTM team via `scripts/clay_company.py`; the whole company's employees via `scripts/clay_org.py`, free search), LinkedIn (company page, insights and posts via `scripts/rapidapi_linkedin.py`, RapidAPI Professional Network Data), web search, funding (web search, including annual reports and financial statements, downloaded with `scripts/fetch_document.py`, which follows marketing-platform wrappers WebFetch can't), traffic and SEO (DataForSEO), people (Clay Enrich Person via `scripts/clay_people.py`, posts via RapidAPI, plus web search with a career-history fallback)
 - Processors: company profile, GTM motion, recent activity, stakeholders, org map (functions, leaders, likely reporting structure, candidates for unnamed people; internal only)
 - Projects: `propose-projects` lists every credible option as a combined synopsis; Vikrant chooses by hand, and only chosen projects get a detailed build plan (detail mode)
-- Output: `write-documents` writes the client doc and internal brief
+- Output: `write-documents` writes the client doc and internal brief; `scripts/org_chart.py` draws the org map as a standalone HTML org chart (internal only)
 
 Audits so far and client-specific to-dos are listed in `audits/README.md` (local only, since `audits/` is gitignored). Each audit folder has a `STATUS.md`.
 

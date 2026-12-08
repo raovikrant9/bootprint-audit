@@ -35,6 +35,8 @@ For each project:
 
 ## 4. How the company is organised
 
+Org chart: `05-output/org-chart.html` (drawn by `scripts/org_chart.py`; internal only).
+
 {{From 03-process/org-map.json. Coverage in one line (people found vs LinkedIn and audited headcount). A compact indented tree of the likely reporting structure down to team leads, marked inferred. A table of functions: function, headcount, leaders, main locations, hires in the last 12 months. Then the GTM shape, where the project team sits, candidates for any unnamed people (marked unconfirmed), and 3–6 observations that matter for choosing a project.}}
 
 ## 5. For the first call

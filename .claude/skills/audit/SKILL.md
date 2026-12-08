@@ -117,7 +117,13 @@ Then go through the options with the user. The choosing is theirs and stays manu
 
 ## Stage 5: Output
 
-Run the `write-documents` agent, giving it the audit folder path and today's date. It writes `05-output/client-doc.md` and `05-output/internal-doc.md`.
+Run the `write-documents` agent, giving it the audit folder path and today's date. It writes `05-output/client-doc.md` and `05-output/internal-doc.md`. If `03-process/org-map.json` exists, also draw the org chart (free, local):
+
+```
+python3 -B scripts/org_chart.py audits/<slug>
+```
+
+It writes `05-output/org-chart.html`, a standalone page with the likely reporting structure, project team and manager candidates badged, and the functions table. Open it for the user with `open <path>`. It's internal only, like the brief.
 
 **Pause:** show the client doc in full and ask for edits; it goes to the client, so the user's word is final on every line. Then point them to the internal brief and its judgement calls. Apply edits directly to the files.
 
