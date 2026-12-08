@@ -1,0 +1,28 @@
+{
+  "_notes": [
+    "Settings for scripts/dataforseo.py. API keys go in .env, not here.",
+    "location_code 2840 is the United States. Look up other codes at https://api.dataforseo.com/v3/dataforseo_labs/locations_and_languages or with the --location-code flag.",
+    "Set an endpoint to false to skip it, for example backlinks if your plan doesn't include it."
+  ],
+  "location_code": 2840,
+  "language_code": "en",
+  "history_months": 12,
+  "top_keywords": 10,
+  "top_nonbrand_keywords": 20,
+  "keyword_types": ["organic"],
+  "competitors": 10,
+  "competitor_exclude_domains": [
+    "wikipedia.org", "sciencedirect.com", "merriam-webster.com", "dictionary.com", "britannica.com",
+    "x.com", "twitter.com", "linkedin.com", "facebook.com", "instagram.com", "youtube.com", "reddit.com",
+    "quora.com", "medium.com", "forbes.com", "techtarget.com", "investopedia.com", "nih.gov",
+    "researchgate.net", "springer.com", "amazon.com", "github.com", "g2.com", "capterra.com"
+  ],
+  "endpoints": {
+    "rank_overview": true,
+    "historical": true,
+    "ranked_keywords": true,
+    "nonbrand_keywords": true,
+    "competitors": true,
+    "backlinks": true
+  }
+}

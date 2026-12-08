@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "ask": [
+      "Bash(clay routines runs start:*)",
+      "Bash(~/.local/bin/clay routines runs start:*)",
+      "Bash(clay workflows runs start:*)",
+      "Bash(~/.local/bin/clay workflows runs start:*)",
+      "Bash(clay credits top-up:*)",
+      "Bash(~/.local/bin/clay credits top-up:*)"
+    ]
+  }
+}
