@@ -16,7 +16,7 @@ This repo supports the team offering (https://joinbootprint.com/teams): custom e
 
 The workflow runs step by step alongside the person doing the audit, who reviews each stage and brainstorms projects with it. It's built for Vikrant's own use for now; rolling it out to the team comes later.
 
-The research pre-fills what can be learned from outside. The document then asks the client for what can't, such as goals, pipeline split, current workflows, blockers and tech stack. The first call resolves clarifications and stack-ranks projects by intensity of impact.
+The research pre-fills what can be learned from outside. The document then asks the client for what can't through Bootprint's GTM System Audit intake (goals, ICP and personas, pricing, channels, funnel, tooling, their own view of the biggest ROI), kept question for question and pre-filled where the research supports an answer, so teams get one document instead of a separate intake form. The first call resolves clarifications and stack-ranks projects by intensity of impact.
 
 ## Audit parameters
 
@@ -50,7 +50,7 @@ Google Docs is the default output, but Vikrant's Drive storage was full on 2026-
 
 ## The two documents
 
-- **Client doc** (`templates/client-doc.md`): shows the client we've done groundwork and opens the first call. Our understanding of the company, their team's roles, what might be important to them, and open questions. No proposed projects, no provider estimates, nothing personal.
+- **Client doc** (`templates/client-doc.md`): shows the client we've done groundwork and opens the first call. Our understanding of the company, their team's roles and what might be important to them (about a page), then the GTM System Audit intake as section 4: every question in the form's order and wording, an "Our understanding" pre-fill where the research supports one, a Yes/No/Unsure guess per channel, and Bootprint's audit-specific questions (project team, target countries, renewals, CRM ownership and AI tool approval) folded into the matching sections. Figures only the client knows (ACV, sales cycle, revenue split, ROAS) are never pre-filled. No proposed projects, no provider estimates, nothing personal. After a call, pre-fill from the call notes and don't re-ask what it answered.
 - **Internal brief** (`templates/internal-doc.md`): for the Bootprint team only. Adds every proposed project with the reviewer's keep, explore, drop or undecided decision (the human-in-the-loop step), people detail, call prep and data gaps.
 
 Update the Status section as things get done.
